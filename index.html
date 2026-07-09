@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dhrubaraj Roy — Frontend-First Full-Stack Developer</title>
+<meta name="description" content="Dhrubaraj Roy — Frontend-first Full-Stack Developer. React specialist who also ships Django backends and AI-powered features." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg: #0B0F1C;            /* midnight slate */
+    --bg-2: #0F1526;          /* raised panel */
+    --line: #1E2740;          /* hairline */
+    --ink: #E9EEF7;           /* primary text */
+    --ink-dim: #98A3BC;       /* secondary text */
+    --fe: #56C8F0;            /* frontend / React cyan */
+    --be: #3FBF8F;            /* backend / Django green */
+    --amber: #F5B94B;         /* interactive highlight (game/CTA) */
+    --danger: #F06A6A;
+    --grad-stack: linear-gradient(92deg, var(--fe), var(--be));
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "IBM Plex Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 14px;
+    --maxw: 1120px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16.5px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  ::selection{ background: rgba(86,200,240,.35); }
+  a{ color: inherit; }
+  img{ max-width:100%; }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  .mono{ font-family: var(--font-mono); }
+  .grad-text{
+    background: var(--grad-stack);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ============ NAV ============ */
+  nav{
+    position: fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter: blur(12px);
+    background: rgba(11,15,28,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: var(--maxw); margin:0 auto; padding: 14px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{
+    font-family: var(--font-mono); font-weight:700; font-size:15px;
+    text-decoration:none; letter-spacing:.02em;
+  }
+  .logo .p{ color: var(--fe); } .logo .s{ color: var(--be); }
+  .nav-links{ display:flex; gap:26px; }
+  .nav-links a{
+    text-decoration:none; font-size:14px; color:var(--ink-dim);
+    transition: color .2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--ink); }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--amber); outline-offset: 3px; border-radius:4px;
+  }
+
+  /* ============ HERO ============ */
+  header{
+    position: relative;
+    min-height: 100svh;
+    display:flex; align-items:center;
+    overflow:hidden;
+  }
+  #stage{
+    position:absolute; inset:0; z-index:1;
+  }
+  .hero-glow{
+    position:absolute; z-index:0; pointer-events:none;
+    width:760px; height:760px; border-radius:50%;
+    filter: blur(120px); opacity:.16;
+  }
+  .hero-glow.fe{ background: var(--fe); top:-260px; left:-180px; }
+  .hero-glow.be{ background: var(--be); bottom:-300px; right:-160px; }
+  .hero-content{
+    position:relative; z-index:2;
+    max-width: var(--maxw); margin:0 auto; padding: 120px 28px 90px;
+    width:100%;
+  }
+  .hero-left{ max-width: 640px; }
+  .prompt{
+    font-family: var(--font-mono); font-size:14px; color: var(--ink-dim);
+    margin-bottom: 22px;
+  }
+  .prompt .path{ color: var(--be); }
+  .prompt .cmd{ color: var(--ink); }
+  h1{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(44px, 7.2vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .hero-name{
+    font-family: var(--font-display); font-weight:600;
+    font-size: clamp(18px, 2.2vw, 24px);
+    color: var(--ink-dim); margin-bottom: 26px;
+  }
+  .hero-name b{ color: var(--ink); font-weight:700; }
+  .typeline{
+    font-family: var(--font-mono); font-size: clamp(15px, 1.8vw, 19px);
+    min-height: 1.8em; margin-bottom: 34px; color: var(--ink-dim);
+  }
+  .typeline .caret{
+    display:inline-block; width:9px; height:1.15em; vertical-align:-3px;
+    background: var(--amber); margin-left:3px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family: var(--font-mono); font-size:14px; font-weight:500;
+    padding: 13px 22px; border-radius: 10px;
+    text-decoration:none; border:1px solid var(--line);
+    transition: transform .18s, border-color .18s, background .18s;
+    cursor:pointer; background: transparent; color: var(--ink);
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{
+    background: var(--grad-stack); color:#07101a; border:none; font-weight:700;
+  }
+  .btn-ghost:hover{ border-color: var(--fe); }
+  .hero-meta{
+    margin-top: 44px; display:flex; gap:26px; flex-wrap:wrap;
+    font-size:13.5px; color:var(--ink-dim); font-family: var(--font-mono);
+  }
+  .hero-meta span::before{ content:"▸ "; color: var(--amber); }
+
+  /* ============ REQUEST LOG TICKER ============ */
+  .ticker{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background: var(--bg-2);
+    overflow:hidden; white-space:nowrap;
+    font-family: var(--font-mono); font-size:13px; color: var(--ink-dim);
+    padding: 10px 0;
+    position:relative; z-index:3;
+  }
+  .ticker-track{ display:inline-block; animation: scroll 38s linear infinite; }
+  .ticker-track span{ margin-right: 48px; }
+  .ticker .ok{ color: var(--be); }
+  .ticker .m{ color: var(--fe); }
+  @keyframes scroll{ to{ transform: translateX(-50%);} }
+
+  /* ============ SECTIONS ============ */
+  section{ padding: 110px 0; position:relative; }
+  .eyebrow{
+    font-family: var(--font-mono); font-size:13px; letter-spacing:.14em;
+    text-transform: uppercase; color: var(--amber); margin-bottom:14px;
+  }
+  .eyebrow::before{ content:"// "; color: var(--ink-dim); }
+  h2{
+    font-family: var(--font-display); font-weight:700;
+    font-size: clamp(30px, 4.4vw, 48px); letter-spacing:-.015em;
+    margin-bottom: 22px; line-height:1.1;
+  }
+  .lead{ color: var(--ink-dim); max-width: 680px; font-size: 17.5px; }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ============ ABOUT ============ */
+  .about-grid{ display:grid; grid-template-columns: 1.3fr .9fr; gap:56px; align-items:start; }
+  .about-card{
+    background: var(--bg-2); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; font-family: var(--font-mono); font-size:13.5px; line-height:1.9;
+  }
+  .about-card .k{ color: var(--fe); }
+  .about-card .v{ color: var(--ink); }
+  .about-card .c{ color: var(--ink-dim); }
+  .about-card .g{ color: var(--be); }
+
+  /* ============ STACK SPLIT ============ */
+  .stack-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:26px; margin-top: 44px; }
+  .stack-col{
+    background: var(--bg-2); border:1px solid var(--line);
+    border-radius: var(--radius); padding: 30px; position:relative; overflow:hidden;
+  }
+  .stack-col::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+  }
+  .stack-col.fe-col::before{ background: var(--fe); }
+  .stack-col.be-col::before{ background: var(--be); }
+  .stack-col h3{
+    font-family: var(--font-display); font-size:22px; font-weight:700; margin-bottom:6px;
+  }
+  .stack-col .sub{ font-family: var(--font-mono); font-size:12.5px; color:var(--ink-dim); margin-bottom:20px; }
+  .fe-col h3{ color: var(--fe); } .be-col h3{ color: var(--be); }
+  .chips{ display:flex; flex-wrap:wrap; gap:9px; }
+  .chip{
+    font-family: var(--font-mono); font-size:13px;
+    border:1px solid var(--line); border-radius: 8px; padding: 7px 13px;
+    color: var(--ink); background: rgba(255,255,255,.02);
+    transition: border-color .2s, transform .2s;
+  }
+  .fe-col .chip:hover{ border-color: var(--fe); transform: translateY(-2px); }
+  .be-col .chip:hover{ border-color: var(--be); transform: translateY(-2px); }
+  .stack-ai{
+    grid-column: 1 / -1;
+    background: var(--bg-2); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; position:relative; overflow:hidden;
+  }
+  .stack-ai::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background: var(--grad-stack);
+  }
+  .stack-ai h3{ font-family: var(--font-display); font-size:22px; font-weight:700; }
+  .stack-ai .chip:hover{ border-color: var(--amber); transform: translateY(-2px); }
+
+  /* ============ EXPERIENCE ============ */
+  .timeline{ margin-top: 50px; position:relative; padding-left: 34px; }
+  .timeline::before{
+    content:""; position:absolute; left:8px; top:6px; bottom:6px; width:2px;
+    background: linear-gradient(var(--fe), var(--be));
+    opacity:.5;
+  }
+  .t-item{ position:relative; padding-bottom: 52px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-32px; top:8px;
+    width:14px; height:14px; border-radius:50%;
+    background: var(--bg); border:3px solid var(--fe);
+  }
+  .t-item:nth-child(2)::before{ border-color: var(--amber); }
+  .t-item:nth-child(3)::before{ border-color: var(--be); }
+  .t-role{ font-family: var(--font-display); font-size:21px; font-weight:700; }
+  .t-org{ color: var(--ink-dim); font-family: var(--font-mono); font-size:13.5px; margin: 4px 0 16px; }
+  .t-org .dates{ color: var(--amber); }
+  .t-item ul{ list-style:none; }
+  .t-item li{
+    color: var(--ink-dim); margin-bottom: 10px; padding-left: 22px; position:relative;
+    max-width: 760px;
+  }
+  .t-item li::before{ content:"→"; position:absolute; left:0; color: var(--be); }
+  .t-item li b{ color: var(--ink); font-weight:600; }
+
+  /* ============ PROJECTS ============ */
+  .proj-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:26px; margin-top:50px; }
+  .proj-card{
+    background: var(--bg-2); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; display:flex; flex-direction:column; gap:14px;
+    transition: transform .25s, border-color .25s; text-decoration:none;
+  }
+  .proj-card:hover{ transform: translateY(-5px); border-color: var(--fe); }
+  .proj-tag{
+    font-family: var(--font-mono); font-size:11.5px; letter-spacing:.1em;
+    text-transform:uppercase; color: var(--amber);
+  }
+  .proj-card h3{ font-family: var(--font-display); font-size:20px; font-weight:700; }
+  .proj-card p{ color: var(--ink-dim); font-size:15px; flex:1; }
+  .proj-stack{ font-family: var(--font-mono); font-size:12.5px; color: var(--fe); }
+  .proj-card.soon{
+    border-style: dashed; justify-content:center; align-items:center; text-align:center;
+    min-height: 220px; color: var(--ink-dim);
+  }
+  .proj-card.soon:hover{ border-color: var(--amber); }
+  .proj-card.soon .blink-dot{
+    width:9px; height:9px; border-radius:50%; background: var(--be);
+    display:inline-block; margin-right:8px; animation: blink 1.4s infinite;
+  }
+
+  /* ============ GAME ============ */
+  #game-section{ background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .game-shell{
+    margin-top: 44px;
+    background: #070B15; border:1px solid var(--line); border-radius: var(--radius);
+    overflow:hidden; max-width: 780px;
+  }
+  .game-titlebar{
+    display:flex; align-items:center; gap:8px;
+    padding: 11px 16px; border-bottom:1px solid var(--line);
+    font-family: var(--font-mono); font-size:12.5px; color:var(--ink-dim);
+  }
+  .game-titlebar .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#F06A6A; } .dot.y{ background:#F5B94B; } .dot.g{ background:#3FBF8F; }
+  .game-titlebar .fname{ margin-left:10px; }
+  .game-hud{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding: 12px 18px; font-family: var(--font-mono); font-size:13.5px;
+    border-bottom: 1px solid var(--line);
+  }
+  .game-hud .score{ color: var(--be); }
+  .game-hud .hi{ color: var(--amber); }
+  .game-hud .lives{ color: var(--danger); letter-spacing:2px; }
+  .game-canvas-wrap{ position:relative; }
+  #game-canvas{ display:block; width:100%; height:auto; touch-action:none; }
+  .game-overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; text-align:center;
+    background: rgba(7,11,21,.86); backdrop-filter: blur(3px); padding: 20px;
+  }
+  .game-overlay.hidden{ display:none; }
+  .game-overlay h3{ font-family: var(--font-display); font-size:26px; font-weight:800; }
+  .game-overlay p{ color: var(--ink-dim); font-size:14.5px; max-width:420px; }
+  .game-overlay .legend{ font-family: var(--font-mono); font-size:13px; }
+  .legend .c-commit{ color: var(--be); } .legend .c-bug{ color: var(--danger); }
+
+  /* ============ CONTACT ============ */
+  .contact-box{ text-align:center; }
+  .contact-email{
+    display:inline-block; margin: 26px 0 34px;
+    font-family: var(--font-display); font-weight:700;
+    font-size: clamp(22px, 3.6vw, 40px);
+    text-decoration:none; letter-spacing:-.01em;
+    border-bottom: 3px solid transparent;
+    border-image: var(--grad-stack) 1;
+    border-image-slice: 0 0 1 0; border-bottom-width:3px; border-bottom-style:solid;
+    transition: opacity .2s;
+  }
+  .contact-email:hover{ opacity:.8; }
+  .socials{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .socials a{
+    font-family: var(--font-mono); font-size:13.5px; text-decoration:none;
+    color: var(--ink-dim); border:1px solid var(--line); border-radius: 9px;
+    padding: 10px 18px; transition: color .2s, border-color .2s, transform .2s;
+  }
+  .socials a:hover{ color: var(--ink); border-color: var(--fe); transform: translateY(-2px); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding: 30px 0; text-align:center;
+    font-family: var(--font-mono); font-size:12.5px; color: var(--ink-dim);
+  }
+  footer .g{ color: var(--be); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px){
+    .about-grid, .stack-grid, .proj-grid{ grid-template-columns: 1fr; }
+    .stack-ai{ grid-column: auto; }
+    .nav-links{ display:none; }
+    section{ padding: 80px 0; }
+    #stage{ opacity:.4; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .ticker-track{ animation:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .typeline .caret{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="p">&lt;dhruba</span><span class="s"> /&gt;</span></a>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#stack">stack</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#game">game</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="top">
+  <div class="hero-glow fe"></div>
+  <div class="hero-glow be"></div>
+  <div id="stage"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="prompt"><span class="path">~/dhrubaraj-roy</span> $ <span class="cmd">whoami</span></div>
+      <h1><span class="grad-text">Frontend-First</span><br>Full-Stack Dev</h1>
+      <div class="hero-name">Hi, I'm <b>Dhrubaraj Roy</b> — I live on the frontend, and I can ship the whole stack.</div>
+      <div class="typeline"><span id="typed"></span><span class="caret"></span></div>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">View my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-meta">
+        <span>React specialist</span>
+        <span>UI craft &amp; accessibility</span>
+        <span>Django-capable backend</span>
+        <span>2+ yrs @ DataWars</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker-track">
+    <span><span class="m">GET</span> /portfolio → <span class="ok">200 OK</span></span>
+    <span><span class="m">POST</span> /features/ship → <span class="ok">201 Created</span> (2–3x faster with AI workflow)</span>
+    <span><span class="m">GET</span> /skills?focus=frontend → <span class="ok">200 OK</span></span>
+    <span><span class="m">PATCH</span> /accessibility → <span class="ok">200 OK</span> (WCAG 2.1 AA)</span>
+    <span><span class="m">POST</span> /pull-request → <span class="ok">merged ✓</span></span>
+    <span><span class="m">GET</span> /llm/rag/integration → <span class="ok">200 OK</span></span>
+    <span><span class="m">POST</span> /hire-me → <span class="ok">awaiting your request…</span></span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow">about</div>
+        <h2>The frontend is where I do my best work.</h2>
+        <p class="lead">
+          I own frontend feature development on the core product team at DataWars —
+          2+ years shipping React interfaces for an AI-powered learning platform used by
+          real learners every day. I care about the details users actually feel: fast,
+          polished, accessible UIs (I led our WCAG 2.1 AA compliance work). And because
+          I also ship Python/Django backends and integrate LLM/RAG features, I'm never
+          blocked at the API boundary — I can take a feature from Figma-level polish
+          all the way to the database.
+        </p>
+      </div>
+      <div class="about-card reveal">
+        <div><span class="c"># dhruba.config.js</span></div>
+        <div><span class="k">name</span>: <span class="v">"Dhrubaraj Roy"</span>,</div>
+        <div><span class="k">role</span>: <span class="v">"Full-Stack Developer"</span>,</div>
+        <div><span class="k">focus</span>: <span class="v">"frontend"</span>, <span class="c">// where the craft is</span></div>
+        <div><span class="k">frontend</span>: [<span class="g">"React"</span>, <span class="g">"Redux Toolkit"</span>],</div>
+        <div><span class="k">backend</span>: [<span class="g">"Python"</span>, <span class="g">"Django"</span>, <span class="g">"REST"</span>],</div>
+        <div><span class="k">ai</span>: [<span class="g">"LLM"</span>, <span class="g">"RAG"</span>, <span class="g">"ML"</span>],</div>
+        <div><span class="k">base</span>: <span class="v">"Siliguri, IN"</span>,</div>
+        <div><span class="k">openToWork</span>: <span class="g">true</span> <span class="c">// let's talk</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">the stack</div>
+      <h2><span class="grad-text">Frontend</span> at the core. Backend in the toolkit.</h2>
+      <p class="lead">My home turf is the component tree — but I can follow a feature all the way to the database schema.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col fe-col reveal" style="border-color: rgba(86,200,240,.45); box-shadow: 0 0 40px rgba(86,200,240,.07);">
+        <h3>Frontend <span style="font-size:12px; font-family:var(--font-mono); vertical-align:middle; color:var(--amber);">★ primary</span></h3>
+        <div class="sub">where I do my best work</div>
+        <div class="chips">
+          <span class="chip">React.js</span>
+          <span class="chip">JavaScript (ES6+)</span>
+          <span class="chip">Redux Toolkit</span>
+          <span class="chip">HTML / CSS</span>
+          <span class="chip">Accessibility (WCAG 2.1 AA)</span>
+          <span class="chip">Three.js — this page ;)</span>
+        </div>
+      </div>
+      <div class="stack-col be-col reveal">
+        <h3>Backend</h3>
+        <div class="sub">so I'm never blocked at the API</div>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">System architecture</span>
+          <span class="chip">WebAssembly (WASM)</span>
+          <span class="chip">Java</span>
+        </div>
+      </div>
+      <div class="stack-ai reveal">
+        <h3><span class="grad-text">AI / ML — the multiplier</span></h3>
+        <div class="sub" style="font-family:var(--font-mono); font-size:12.5px; color:var(--ink-dim); margin:6px 0 20px;">intelligence in the product, and in the workflow</div>
+        <div class="chips">
+          <span class="chip">LLM &amp; RAG integration</span>
+          <span class="chip">Machine learning</span>
+          <span class="chip">Data analysis</span>
+          <span class="chip">Regression modeling</span>
+          <span class="chip">Matplotlib / Seaborn</span>
+          <span class="chip">Claude Code (AI-assisted dev)</span>
+          <span class="chip">Git / GitHub</span>
+          <span class="chip">Linear</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">experience</div>
+      <h2>DataWars — from author to core product.</h2>
+      <p class="lead">Remote (New York, US) · Full-time · 2+ years, three roles, growing scope every step.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-role">Full-Stack Developer <span class="mono" style="font-size:13px; color:var(--fe);">(React &amp; Backend)</span></div>
+        <div class="t-org">Core Development Team · <span class="dates">Sep 2025 – Present</span></div>
+        <ul>
+          <li><b>Own frontend feature development in React</b>, shipping user-facing features for an interactive data-science learning platform.</li>
+          <li>Run an <b>AI-accelerated workflow</b>: scope from Linear tickets, build with Claude as an AI pair-programmer, validate against test cases, raise PRs — shipping <b>2–3x faster</b>.</li>
+          <li>Built a <b>custom AI deep-review skill</b> that runs automated in-depth analysis of teammates' PRs before human review — catching issues earlier and raising code quality.</li>
+          <li>Deliver <b>backend tickets in Python/Django</b>: research requirements, design the approach, implement scripts and API changes.</li>
+          <li><b>Led accessibility compliance</b> (WCAG 2.1 AA / Section 508): audited the platform, produced a prioritized remediation plan with effort estimates, and shipped the fixes.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-role">Content Expert</div>
+        <div class="t-org">DataWars · <span class="dates">Jul 2024 – Sep 2025</span></div>
+        <ul>
+          <li>Created PoCs, prototypes, and experiments for future platform content; investigated new technologies and research topics.</li>
+          <li>Proposed improvements to content delivery and helped select technologies and learning tracks.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-role">Project Author</div>
+        <div class="t-org">DataWars · <span class="dates">Apr 2024 – Jul 2024</span></div>
+        <ul>
+          <li>Led development and delivery of hands-on machine learning and data science projects used by platform learners.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">projects</div>
+      <h2>Things I've built.</h2>
+      <p class="lead">A growing list — more shipping soon.</p>
+    </div>
+    <div class="proj-grid">
+      <a class="proj-card reveal" href="https://github.com/Dhrubaraj-Roy" target="_blank" rel="noopener">
+        <div class="proj-tag">WebAssembly · Product</div>
+        <h3>LeetCode-Style Coding Platform</h3>
+        <p>Co-built a browser-based coding practice platform that executes user code entirely client-side via WebAssembly — no server round-trips for code runs.</p>
+        <div class="proj-stack">WASM · JavaScript · Frontend architecture</div>
+      </a>
+      <a class="proj-card reveal" href="https://github.com/Dhrubaraj-Roy" target="_blank" rel="noopener">
+        <div class="proj-tag">Machine Learning</div>
+        <h3>Predicting Cancer Mortality Rates</h3>
+        <p>Multivariate OLS regression model predicting county-level cancer mortality across US counties from demographic data — with full EDA and visualization.</p>
+        <div class="proj-stack">Python · OLS regression · Matplotlib · Seaborn</div>
+      </a>
+      <a class="proj-card reveal" href="https://github.com/Dhrubaraj-Roy" target="_blank" rel="noopener">
+        <div class="proj-tag">Systems · Java</div>
+        <h3>Java Encryption Program</h3>
+        <p>Implemented classical encryption techniques (Caesar cipher) in Java — an academic deep-dive into how encryption works from first principles.</p>
+        <div class="proj-stack">Java · Cryptography fundamentals</div>
+      </a>
+      <div class="proj-card soon reveal">
+        <div>
+          <div class="proj-tag" style="margin-bottom:10px;"><span class="blink-dot"></span>In the lab</div>
+          <h3 style="margin-bottom:8px;">Next build in progress</h3>
+          <p>An AI-integrated full-stack product using RAG and agents. Watch this space.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="game-section">
+  <div class="wrap" id="game">
+    <div class="reveal">
+      <div class="eyebrow">bonus level</div>
+      <h2>Ship It! <span class="grad-text">— a 30-second game</span></h2>
+      <p class="lead">Every full-stack dev's life: catch the clean commits, dodge the bugs, keep the pipeline green. Can you beat my high score?</p>
+    </div>
+    <div class="game-shell reveal">
+      <div class="game-titlebar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="fname">ship-it.js — ci/cd pipeline</span>
+      </div>
+      <div class="game-hud">
+        <span class="score">score: <b id="g-score">0</b></span>
+        <span class="hi">high: <b id="g-hi">0</b></span>
+        <span class="lives" id="g-lives">♥ ♥ ♥</span>
+      </div>
+      <div class="game-canvas-wrap">
+        <canvas id="game-canvas" width="760" height="430" aria-label="Ship It mini game: move the deploy pod to catch commits and avoid bugs"></canvas>
+        <div class="game-overlay" id="g-overlay">
+          <h3 id="g-title">Ready to deploy?</h3>
+          <p id="g-msg">Move the deploy pod with <b>← →</b> keys, mouse, or touch.<br>Catch commits, avoid bugs. 3 lives.</p>
+          <p class="legend"><span class="c-commit">◆ commit = +10</span> &nbsp;·&nbsp; <span class="c-bug">✖ bug = −1 life</span></p>
+          <button class="btn btn-primary" id="g-start">▶ npm run start</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap contact-box">
+    <div class="reveal">
+      <div class="eyebrow" style="text-align:center;">contact</div>
+      <h2>Let's build something.</h2>
+      <p class="lead" style="margin:0 auto;">Open to frontend and frontend-leaning full-stack roles — especially at startups shipping fast.</p>
+      <a class="contact-email" href="mailto:dhrubarajroy123@gmail.com">dhrubarajroy123@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/Dhrubaraj-Roy" target="_blank" rel="noopener">github ↗</a>
+        <a href="https://linkedin.com/in/dhrubaraj-roy" target="_blank" rel="noopener">linkedin ↗</a>
+        <a href="https://x.com/DataMLExpert" target="_blank" rel="noopener">x / twitter ↗</a>
+        <a href="tel:+917384862824">+91 73848 62824</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    designed &amp; built by dhrubaraj roy · react mindset, vanilla js execution · status: <span class="g">200 OK</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============ TYPED LINE ============ */
+  const phrases = [
+    "React frontends that users love.",
+    "Pixel-perfect, accessible UIs.",
+    "Interfaces with real craft behind them.",
+    "Django backends when the feature needs one.",
+    "Frontend-first. Full-stack ready."
+  ];
+  const typedEl = document.getElementById("typed");
+  if (reduceMotion){
+    typedEl.textContent = phrases[0];
+  } else {
+    let pi = 0, ci = 0, deleting = false;
+    (function tick(){
+      const p = phrases[pi];
+      typedEl.textContent = p.slice(0, ci);
+      let delay = deleting ? 28 : 58;
+      if (!deleting && ci === p.length){ delay = 1700; deleting = true; }
+      else if (deleting && ci === 0){ deleting = false; pi = (pi+1)%phrases.length; delay = 350; }
+      else ci += deleting ? -1 : 1;
+      setTimeout(tick, delay);
+    })();
+  }
+
+  /* ============ TICKER: duplicate track for seamless loop ============ */
+  const track = document.getElementById("ticker-track");
+  track.innerHTML += track.innerHTML;
+
+  /* ============ SCROLL REVEALS ============ */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  /* ============ THREE.JS — THE EXPLODED STACK ============ */
+  const stage = document.getElementById("stage");
+  let renderer, scene, camera, stackGroup, particles, particleData;
+  let mouseX = 0, mouseY = 0;
+
+  function makeLabelSprite(text, colorHex){
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 96;
+    const ctx = c.getContext("2d");
+    ctx.font = "700 46px 'JetBrains Mono', monospace";
+    ctx.fillStyle = colorHex;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, 128, 48);
+    const tex = new THREE.CanvasTexture(c);
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.95 });
+    const sprite = new THREE.Sprite(mat);
+    sprite.scale.set(1.7, 0.64, 1);
+    return sprite;
+  }
+
+  function makeLayer(y, colorNum, labelText, labelColor){
+    const group = new THREE.Group();
+    const geo = new THREE.BoxGeometry(3.4, 0.16, 2.4);
+    // faint fill
+    const fill = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+      color: colorNum, transparent: true, opacity: 0.07
+    }));
+    // glowing edges
+    const edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(geo),
+      new THREE.LineBasicMaterial({ color: colorNum, transparent: true, opacity: 0.9 })
+    );
+    group.add(fill, edges);
+    // inner grid lines on top face for texture
+    const gridMat = new THREE.LineBasicMaterial({ color: colorNum, transparent: true, opacity: 0.25 });
+    const gridPts = [];
+    for (let i = 1; i < 4; i++){
+      const x = -1.7 + (3.4 * i / 4);
+      gridPts.push(new THREE.Vector3(x, 0.09, -1.2), new THREE.Vector3(x, 0.09, 1.2));
+    }
+    for (let j = 1; j < 3; j++){
+      const z = -1.2 + (2.4 * j / 3);
+      gridPts.push(new THREE.Vector3(-1.7, 0.09, z), new THREE.Vector3(1.7, 0.09, z));
+    }
+    const gridGeo = new THREE.BufferGeometry().setFromPoints(gridPts);
+    group.add(new THREE.LineSegments(gridGeo, gridMat));
+    // label
+    const label = makeLabelSprite(labelText, labelColor);
+    label.position.set(2.7, 0.05, 0);
+    group.add(label);
+    group.position.y = y;
+    return group;
+  }
+
+  function initThree(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+    camera.position.set(2.6, 1.5, 8.2);
+    camera.lookAt(1.6, 0, 0);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h);
+    stage.appendChild(renderer.domElement);
+
+    stackGroup = new THREE.Group();
+    stackGroup.position.x = 2.2; // push stack to the right of hero text
+    const uiLayer = makeLayer( 1.5, 0x56C8F0, "UI", "#56C8F0");
+    uiLayer.scale.set(1.18, 1.18, 1.18); // frontend layer leads the stack
+    stackGroup.add(uiLayer);
+    stackGroup.add(makeLayer( 0.0, 0xF5B94B, "API",  "#F5B94B"));
+    stackGroup.add(makeLayer(-1.5, 0x3FBF8F, "DATA", "#3FBF8F"));
+    scene.add(stackGroup);
+
+    // request/response particles flowing between layers
+    const COUNT = 70;
+    const positions = new Float32Array(COUNT * 3);
+    particleData = [];
+    for (let i = 0; i < COUNT; i++){
+      const px = (Math.random()*2.8 - 1.4);
+      const pz = (Math.random()*1.9 - 0.95);
+      const py = Math.random()*3 - 1.5;
+      const speed = 0.008 + Math.random()*0.016;
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      particleData.push({ x: px, z: pz, y: py, speed, dir });
+      positions[i*3] = px; positions[i*3+1] = py; positions[i*3+2] = pz;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: 0xE9EEF7, size: 0.05, transparent: true, opacity: 0.85
+    }));
+    stackGroup.add(particles);
+
+    // subtle ambient starfield
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(220 * 3);
+    for (let i = 0; i < 220; i++){
+      starPos[i*3]   = Math.random()*30 - 15;
+      starPos[i*3+1] = Math.random()*18 - 9;
+      starPos[i*3+2] = Math.random()*-14 - 3;
+    }
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({
+      color: 0x3A4668, size: 0.035, transparent: true, opacity: 0.5
+    })));
+
+    window.addEventListener("resize", onResize);
+    if (!reduceMotion){
+      window.addEventListener("pointermove", (e)=>{
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+      });
+      animate();
+    } else {
+      renderer.render(scene, camera);
+    }
+  }
+
+  function onResize(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    if (reduceMotion) renderer.render(scene, camera);
+  }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    stackGroup.rotation.y += 0.0035;
+    // parallax toward mouse
+    stackGroup.rotation.x += ((mouseY * 0.18) - stackGroup.rotation.x) * 0.04;
+    stackGroup.rotation.z += ((mouseX * 0.06) - stackGroup.rotation.z) * 0.04;
+    // particles: flow up/down between layers, wrap around
+    const pos = particles.geometry.attributes.position.array;
+    for (let i = 0; i < particleData.length; i++){
+      const p = particleData[i];
+      p.y += p.speed * p.dir;
+      if (p.y > 1.6){ p.y = -1.6; }
+      if (p.y < -1.6){ p.y = 1.6; }
+      pos[i*3+1] = p.y;
+    }
+    particles.geometry.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+
+  try { initThree(); } catch(e){ console.warn("3D stage unavailable:", e); }
+
+  /* ============ GAME: SHIP IT! ============ */
+  const cvs = document.getElementById("game-canvas");
+  const ctx = cvs.getContext("2d");
+  const W = cvs.width, H = cvs.height;
+  const overlay = document.getElementById("g-overlay");
+  const startBtn = document.getElementById("g-start");
+  const scoreEl = document.getElementById("g-score");
+  const hiEl = document.getElementById("g-hi");
+  const livesEl = document.getElementById("g-lives");
+  const titleEl = document.getElementById("g-title");
+  const msgEl = document.getElementById("g-msg");
+
+  let running = false, rafId = null;
+  let score = 0, hiScore = 0, lives = 3;
+  let player = { x: W/2, w: 88, h: 20, targetX: W/2 };
+  let items = [];
+  let spawnTimer = 0, spawnEvery = 62; // frames
+  let speedBase = 2.2;
+  let keys = { left:false, right:false };
+  let shake = 0;
+
+  function resetGame(){
+    score = 0; lives = 3; items = [];
+    spawnTimer = 0; spawnEvery = 62; speedBase = 2.2;
+    player.x = W/2; player.targetX = W/2;
+    updateHUD();
+  }
+  function updateHUD(){
+    scoreEl.textContent = score;
+    hiEl.textContent = hiScore;
+    livesEl.textContent = "♥ ".repeat(lives).trim() || "—";
+  }
+  function spawn(){
+    const isBug = Math.random() < 0.28;
+    items.push({
+      x: 30 + Math.random() * (W - 60),
+      y: -20,
+      v: speedBase + Math.random() * 1.6,
+      bug: isBug,
+      rot: Math.random() * Math.PI,
+      rotV: (Math.random() - .5) * 0.1
+    });
+  }
+  function drawPlayer(){
+    const px = player.x, py = H - 42;
+    ctx.save();
+    ctx.translate(px, py);
+    // pod body
+    const grad = ctx.createLinearGradient(-player.w/2, 0, player.w/2, 0);
+    grad.addColorStop(0, "#56C8F0");
+    grad.addColorStop(1, "#3FBF8F");
+    ctx.fillStyle = grad;
+    roundRect(-player.w/2, 0, player.w, player.h, 9);
+    ctx.fill();
+    // label
+    ctx.fillStyle = "#07101A";
+    ctx.font = "700 11px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("DEPLOY", 0, player.h/2 + 1);
+    // thrusters
+    ctx.fillStyle = "rgba(245,185,75,.85)";
+    ctx.fillRect(-player.w/2 + 10, player.h, 8, 5 + Math.random()*4);
+    ctx.fillRect(player.w/2 - 18, player.h, 8, 5 + Math.random()*4);
+    ctx.restore();
+  }
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+  function drawItem(it){
+    ctx.save();
+    ctx.translate(it.x, it.y);
+    ctx.rotate(it.rot);
+    if (it.bug){
+      ctx.strokeStyle = "#F06A6A";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-8,-8); ctx.lineTo(8,8);
+      ctx.moveTo(8,-8); ctx.lineTo(-8,8);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(240,106,106,.35)";
+      ctx.beginPath(); ctx.arc(0,0,13,0,Math.PI*2); ctx.stroke();
+    } else {
+      ctx.fillStyle = "#3FBF8F";
+      ctx.beginPath();
+      ctx.moveTo(0,-11); ctx.lineTo(11,0); ctx.lineTo(0,11); ctx.lineTo(-11,0);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#07101A";
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("✓", 0, 1);
+    }
+    ctx.restore();
+  }
+  function drawBackground(){
+    ctx.fillStyle = "#070B15";
+    ctx.fillRect(0, 0, W, H);
+    // faint grid
+    ctx.strokeStyle = "rgba(30,39,64,.5)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 40){
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 40){
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    // "pipeline" landing zone
+    ctx.fillStyle = "rgba(63,191,143,.06)";
+    ctx.fillRect(0, H-56, W, 56);
+    ctx.strokeStyle = "rgba(63,191,143,.3)";
+    ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.moveTo(0, H-56); ctx.lineTo(W, H-56); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function loop(){
+    if (!running) return;
+    // input
+    const moveSpeed = 7.5;
+    if (keys.left) player.targetX -= moveSpeed;
+    if (keys.right) player.targetX += moveSpeed;
+    player.targetX = Math.max(player.w/2, Math.min(W - player.w/2, player.targetX));
+    player.x += (player.targetX - player.x) * 0.28;
+
+    // spawn
+    spawnTimer++;
+    if (spawnTimer >= spawnEvery){
+      spawnTimer = 0;
+      spawn();
+      // ramp difficulty
+      if (spawnEvery > 30) spawnEvery -= 0.6;
+      speedBase += 0.03;
+    }
+
+    // update items
+    const py = H - 42;
+    for (let i = items.length - 1; i >= 0; i--){
+      const it = items[i];
+      it.y += it.v;
+      it.rot += it.rotV;
+      // catch?
+      if (it.y > py - 8 && it.y < py + player.h + 8 &&
+          Math.abs(it.x - player.x) < player.w/2 + 10){
+        if (it.bug){
+          lives--; shake = 10;
+          if (lives <= 0){ items.splice(i,1); updateHUD(); return gameOver(); }
+        } else {
+          score += 10;
+        }
+        updateHUD();
+        items.splice(i,1);
+        continue;
+      }
+      if (it.y > H + 24) items.splice(i,1);
+    }
+
+    // draw
+    ctx.save();
+    if (shake > 0){ ctx.translate((Math.random()-.5)*shake, (Math.random()-.5)*shake); shake--; }
+    drawBackground();
+    items.forEach(drawItem);
+    drawPlayer();
+    ctx.restore();
+
+    rafId = requestAnimationFrame(loop);
+  }
+  function gameOver(){
+    running = false;
+    cancelAnimationFrame(rafId);
+    if (score > hiScore) hiScore = score;
+    updateHUD();
+    titleEl.textContent = "Build failed 💥";
+    msgEl.innerHTML = "Final score: <b style='color:#3FBF8F'>" + score + "</b>" +
+      (score >= hiScore && score > 0 ? " — new high score!" : "") +
+      "<br>Every bug is a lesson. Redeploy?";
+    startBtn.textContent = "↻ npm run start";
+    overlay.classList.remove("hidden");
+  }
+  let paused = false;
+  startBtn.addEventListener("click", ()=>{
+    if (!paused) resetGame();
+    paused = false;
+    overlay.classList.add("hidden");
+    running = true;
+    loop();
+  });
+  // keyboard
+  window.addEventListener("keydown", (e)=>{
+    if (!running) return;
+    if (e.key === "ArrowLeft"){ keys.left = true; e.preventDefault(); }
+    if (e.key === "ArrowRight"){ keys.right = true; e.preventDefault(); }
+  });
+  window.addEventListener("keyup", (e)=>{
+    if (e.key === "ArrowLeft") keys.left = false;
+    if (e.key === "ArrowRight") keys.right = false;
+  });
+  // pointer / touch
+  function pointerX(e){
+    const rect = cvs.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    return (clientX - rect.left) * (W / rect.width);
+  }
+  cvs.addEventListener("pointermove", (e)=>{ if (running) player.targetX = pointerX(e); });
+  cvs.addEventListener("touchmove", (e)=>{ if (running){ player.targetX = pointerX(e); e.preventDefault(); } }, { passive:false });
+
+  // pause the game loop when scrolled out of view
+  const gameIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if (!en.isIntersecting && running){
+        running = false;
+        paused = true;
+        cancelAnimationFrame(rafId);
+        titleEl.textContent = "Paused ⏸";
+        msgEl.textContent = "Deployment paused while you were away.";
+        startBtn.textContent = "▶ resume";
+        overlay.classList.remove("hidden");
+      }
+    });
+  }, { threshold: 0.15 });
+  gameIO.observe(cvs);
+
+  // initial idle screen render
+  drawBackground();
+  updateHUD();
+})();
+</script>
+</body>
+</html>
