@@ -1,4 +1,6 @@
-/* "Ship It!" — a 30-second canvas mini-game: catch commits, dodge bugs. */
+/* "Ship It!" — a 30-second canvas mini-game: catch commits, dodge bugs.
+   Persists a personal best in localStorage and posts to a global top-3
+   leaderboard (see /api/scores). */
 (function(){
   "use strict";
 
@@ -12,15 +14,21 @@
   const livesEl = document.getElementById("g-lives");
   const titleEl = document.getElementById("g-title");
   const msgEl = document.getElementById("g-msg");
+  const lbList = document.getElementById("lb-list");
+
+  const BEST_KEY = "shipit_best";
+  const API = "/api/scores";
 
   let running = false, rafId = null;
-  let score = 0, hiScore = 0, lives = 3;
+  let score = 0, lives = 3;
+  let hiScore = Number(localStorage.getItem(BEST_KEY)) || 0; // personal best, survives refresh
   let player = { x: W/2, w: 88, h: 20, targetX: W/2 };
   let items = [];
   let spawnTimer = 0, spawnEvery = 62; // frames
   let speedBase = 2.2;
   let keys = { left:false, right:false };
   let shake = 0;
+  let lastBoard = []; // cached global top 3
 
   function resetGame(){
     score = 0; lives = 3; items = [];
@@ -172,26 +180,116 @@
 
     rafId = requestAnimationFrame(loop);
   }
+
+  /* ============ LEADERBOARD ============ */
+  function renderBoard(board){
+    lastBoard = Array.isArray(board) ? board : [];
+    if (!lbList) return;
+    if (!lastBoard.length){
+      lbList.innerHTML = '<li class="lb-empty">No scores yet — be the first to ship.</li>';
+      return;
+    }
+    lbList.innerHTML = "";
+    lastBoard.forEach((e, i)=>{
+      const li = document.createElement("li");
+      li.className = "lb-row";
+      const rank = document.createElement("span"); rank.className = "lb-rank"; rank.textContent = "#" + (i+1);
+      const name = document.createElement("span"); name.className = "lb-name"; name.textContent = e.name;
+      const sc = document.createElement("span"); sc.className = "lb-score"; sc.textContent = e.score;
+      const dt = document.createElement("span"); dt.className = "lb-date"; dt.textContent = e.date || "";
+      li.append(rank, name, sc, dt); // textContent keeps names inert (no HTML injection)
+      lbList.appendChild(li);
+    });
+  }
+  async function fetchBoard(){
+    try {
+      const r = await fetch(API);
+      if (!r.ok) throw new Error("bad status");
+      const data = await r.json();
+      renderBoard(data.board || []);
+    } catch (e) {
+      if (lbList) lbList.innerHTML = '<li class="lb-empty">Leaderboard offline right now.</li>';
+    }
+  }
+  async function submitScore(name, sc){
+    try {
+      const r = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, score: sc })
+      });
+      const data = await r.json();
+      if (r.ok) renderBoard(data.board || []);
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  function scoreQualifies(sc){
+    if (sc <= 0) return false;
+    return lastBoard.length < 3 || sc > lastBoard[lastBoard.length - 1].score;
+  }
+
+  /* ============ END OF RUN ============ */
   function gameOver(){
     running = false;
     cancelAnimationFrame(rafId);
-    if (score > hiScore) hiScore = score;
+
+    if (score > hiScore){                 // new personal best → persist locally
+      hiScore = score;
+      try { localStorage.setItem(BEST_KEY, String(hiScore)); } catch (e) {}
+    }
     updateHUD();
+
     titleEl.textContent = "Build failed 💥";
-    msgEl.innerHTML = "Final score: <b style='color:#3FBF8F'>" + score + "</b>" +
-      (score >= hiScore && score > 0 ? " — new high score!" : "") +
-      "<br>Every bug is a lesson. Redeploy?";
-    startBtn.textContent = "↻ npm run start";
+    if (scoreQualifies(score)){
+      msgEl.innerHTML = "Final score: <b style='color:#3FBF8F'>" + score + "</b> — that's a top 3!" +
+        "<br>Log it on the global board:" +
+        "<span class='lb-entry'><input id='lb-name' maxlength='16' placeholder='your name' autocomplete='off'></span>";
+      startBtn.textContent = "submit score →";
+      startBtn.dataset.mode = "submit";
+    } else {
+      msgEl.innerHTML = "Final score: <b style='color:#3FBF8F'>" + score + "</b>" +
+        (score >= hiScore && score > 0 ? " — new personal best!" : "") +
+        "<br>Every bug is a lesson. Redeploy?";
+      startBtn.textContent = "↻ npm run start";
+      startBtn.dataset.mode = "restart";
+    }
     overlay.classList.remove("hidden");
+    const nameInput = document.getElementById("lb-name");
+    if (nameInput) nameInput.focus();
   }
+
   let paused = false;
-  startBtn.addEventListener("click", ()=>{
+  startBtn.addEventListener("click", async ()=>{
+    // Step 1: if we're waiting on a leaderboard name, submit it and switch to restart.
+    if (startBtn.dataset.mode === "submit"){
+      const nameInput = document.getElementById("lb-name");
+      const nm = nameInput ? nameInput.value : "";
+      startBtn.disabled = true;
+      startBtn.textContent = "submitting…";
+      await submitScore(nm, score);
+      startBtn.disabled = false;
+      titleEl.textContent = "Logged ✓";
+      msgEl.innerHTML = "You're on the board. Redeploy?";
+      startBtn.textContent = "↻ npm run start";
+      startBtn.dataset.mode = "restart";
+      return;
+    }
+    // Step 2: start / resume the game.
     if (!paused) resetGame();
     paused = false;
     overlay.classList.add("hidden");
     running = true;
     loop();
   });
+
+  // Enter key submits the name from the input.
+  overlay.addEventListener("keydown", (e)=>{
+    if (e.key === "Enter" && startBtn.dataset.mode === "submit"){
+      e.preventDefault();
+      startBtn.click();
+    }
+  });
+
   // keyboard
   window.addEventListener("keydown", (e)=>{
     if (!running) return;
@@ -221,6 +319,7 @@
         titleEl.textContent = "Paused ⏸";
         msgEl.textContent = "Deployment paused while you were away.";
         startBtn.textContent = "▶ resume";
+        startBtn.dataset.mode = "restart";
         overlay.classList.remove("hidden");
       }
     });
@@ -230,4 +329,5 @@
   // initial idle screen render
   drawBackground();
   updateHUD();
+  fetchBoard();
 })();
