@@ -14,6 +14,10 @@ python3 -m http.server
 
 ## Deploying
 
-Hosted on Vercel. Any push to `main` triggers a new deployment.
+Hosted on Vercel:
+
+```bash
+vercel --prod
+```
 
 — Dhrubaraj Roy
